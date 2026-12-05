@@ -39,7 +39,7 @@ jobs:
           echo "CMAKE_EXTRA=-DCMAKE_TOOLCHAIN_FILE=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" >> "$GITHUB_ENV"
 
       - name: Configure
-        run: |
+        run: >
           cmake -S . -B build
           -DCMAKE_BUILD_TYPE=$BUILD_TYPE
           -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/install"
