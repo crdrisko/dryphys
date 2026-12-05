@@ -1,64 +1,56 @@
 name: build
 
-on: [push, pull_request]
+on: [push]
 
 env:
   BUILD_TYPE: Release
 
 jobs:
-  windows-builds:
-    runs-on: windows-latest
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+
+    defaults:
+      run:
+        shell: bash   # same syntax on every OS
 
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install GLFW (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libglfw3-dev xorg-dev libgl1-mesa-dev
+
+      - name: Install GLFW (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install glfw
+          echo "CMAKE_EXTRA=-DCMAKE_PREFIX_PATH=$(brew --prefix)" >> "$GITHUB_ENV"
+
+      - name: Install GLFW (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          vcpkg install glfw3:x64-windows
+          echo "CMAKE_EXTRA=-DCMAKE_TOOLCHAIN_FILE=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" >> "$GITHUB_ENV"
+
       - name: Configure
-        run: cmake $GITHUB_WORKSPACE -DCMAKE_BUILD_TYPE=$BUILD_TYPE # -Dphys_build_all=ON
+        run: |
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=$BUILD_TYPE
+          -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/install"
+          -Dphys_build_all=ON
+          $CMAKE_EXTRA
 
       - name: Build
-        run: cmake --build .
+        run: cmake --build build --config $BUILD_TYPE
 
       - name: Install
-        run: cmake --build . --target install
-
-    #   - name: Test
-    #     run: ctest --output-on-failure
-
-  macos-builds:
-    runs-on: macos-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Configure
-        run: cmake $GITHUB_WORKSPACE -DCMAKE_BUILD_TYPE=$BUILD_TYPE -Dphys_build_all=ON
-
-      - name: Build
-        run: cmake --build .
-
-      - name: Install
-        run: sudo cmake --build . --target install
+        run: cmake --install build --config $BUILD_TYPE
 
       - name: Test
-        run: ctest --output-on-failure
-
-  ubuntu-builds:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Dependencies
-        run: sudo apt install clang libxrandr-dev libxcursor-dev libudev-dev libopenal-dev libflac-dev libvorbis-dev libgl1-mesa-dev libegl1-mesa-dev libdrm-dev libgbm-dev libxi-dev libfreetype-dev
-
-      - name: Configure
-        run: cmake $GITHUB_WORKSPACE -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ # -Dphys_build_all=ON
-
-      - name: Build
-        run: cmake --build .
-
-      - name: Install
-        run: sudo cmake --build . --target install
-
-      # - name: Test
-      #   run: ctest --output-on-failure
+        run: ctest --test-dir build -C $BUILD_TYPE --output-on-failure
