@@ -123,32 +123,32 @@ if (NOT phys_exclude_engine)
         include_directories(${FREETYPE_INCLUDE_DIRS})
     endif()
 
-    # ## SFML ##
-    # message(STATUS "Fetching SFML...")
-    # FetchContent_Declare(sfml           # v2.6.1
-    #                      GIT_REPOSITORY "https://github.com/SFML/SFML.git"
-    #                      GIT_TAG        "69ea0cd863aed1d4092b970b676924a716ff718b")
+    ## SFML ##
+    message(STATUS "Fetching SFML...")
+    FetchContent_Declare(sfml           # v2.6.1
+                         GIT_REPOSITORY "https://github.com/SFML/SFML.git"
+                         GIT_TAG        "69ea0cd863aed1d4092b970b676924a716ff718b")
 
-    # set(SFML_BUILD_AUDIO ON)
-    # set(SFML_BUILD_NETWORK OFF)
+    set(SFML_BUILD_AUDIO ON)
+    set(SFML_BUILD_NETWORK OFF)
 
-    # FetchContent_MakeAvailable(sfml)
+    FetchContent_MakeAvailable(sfml)
 
-    # ## ImGui-SFML ##
-    # message(STATUS "Fetching ImGui-SFML...")
-    # FetchContent_Declare(imgui_sfml     # v2.6
-    #                      GIT_REPOSITORY "https://github.com/SFML/imgui-sfml.git"
-    #                      GIT_TAG        "de565ac8f2b795dedc0307b60830cb006afd2ecd")
+    ## ImGui-SFML ##
+    message(STATUS "Fetching ImGui-SFML...")
+    FetchContent_Declare(imgui_sfml     # v2.6
+                         GIT_REPOSITORY "https://github.com/SFML/imgui-sfml.git"
+                         GIT_TAG        "de565ac8f2b795dedc0307b60830cb006afd2ecd")
 
-    # set(IMGUI_DIR ${imgui_SOURCE_DIR})
-    # set(IMGUI_SFML_FIND_SFML OFF)
-    # set(IMGUI_SFML_IMGUI_DEMO ON)
+    set(IMGUI_DIR ${imgui_SOURCE_DIR})
+    set(IMGUI_SFML_FIND_SFML OFF)
+    set(IMGUI_SFML_IMGUI_DEMO ON)
 
-    # FetchContent_MakeAvailable(imgui_sfml)
-    # include_directories(${imgui_sfml_SOURCE_DIR})
+    FetchContent_MakeAvailable(imgui_sfml)
+    include_directories(${imgui_sfml_SOURCE_DIR})
 
-    # set(IMGUI_SFML_SOURCE ${IMGUI_SOURCE}
-    #                       ${imgui_sfml_SOURCE_DIR}/imgui-SFML.cpp)
+    set(IMGUI_SFML_SOURCE ${IMGUI_SOURCE}
+                          ${imgui_sfml_SOURCE_DIR}/imgui-SFML.cpp)
 endif()
 
 
@@ -189,29 +189,28 @@ set(LIBRARIES include/dryphys)
 
 if (NOT phys_exclude_engine)
     ## 2D-SFML Engine ##
-    # set(ENGINE2D_SOURCE src/engine2d/animation.cpp
-    #                     src/engine2d/assets.cpp
-    #                     src/engine2d/engine.cpp
-    #                     src/engine2d/physics.cpp
-    #                     src/engine2d/scene.cpp
-    #                     src/engine2d/textureSheet.cpp)
+    set(ENGINE2D_SOURCE src/engine2d/animation.cpp
+                        src/engine2d/assets.cpp
+                        src/engine2d/engine.cpp
+                        src/engine2d/physics.cpp
+                        src/engine2d/scene.cpp
+                        src/engine2d/textureSheet.cpp)
 
-    # add_library(engine2d STATIC ${ENGINE2D_SOURCE})
-    # add_library(engine2d_gui STATIC ${ENGINE2D_SOURCE})
+    add_library(engine2d STATIC ${ENGINE2D_SOURCE})
+    add_library(engine2d_gui STATIC ${ENGINE2D_SOURCE})
 
-    # target_link_libraries(engine2d PRIVATE dryphys ImGui-SFML::ImGui-SFML sfml-audio)
-    # target_link_libraries(engine2d_gui PRIVATE dryphys ImGui-SFML::ImGui-SFML sfml-audio)
-    # set_target_properties(engine2d_gui PROPERTIES COMPILE_DEFINITIONS USE_IMGUI)
+    target_link_libraries(engine2d PRIVATE dryphys ImGui-SFML::ImGui-SFML sfml-audio)
+    target_link_libraries(engine2d_gui PRIVATE dryphys ImGui-SFML::ImGui-SFML sfml-audio)
+    set_target_properties(engine2d_gui PROPERTIES COMPILE_DEFINITIONS USE_IMGUI)
 
     ## 2D/3D PartitionEngine ##
     set(PARTITIONENGINE_SOURCE src/partitionEngine/engine/assets.cpp
                                src/partitionEngine/engine/camera.cpp
+                               src/partitionEngine/engine/engine.cpp
+                               src/partitionEngine/engine/scene.cpp
                                src/partitionEngine/window/window.cpp
                                src/partitionEngine/graphics/shaders.cpp
                                src/partitionEngine/graphics/textureSheet.cpp)
-                            #    src/partitionEngine/engine/engine.cpp
-                            #    src/partitionEngine/engine/scene.cpp
-                                
 
     set(EXTERNAL_SOURCE ${PROJECT_SOURCE_DIR}/extern/glad/glad.c
                         ${PROJECT_SOURCE_DIR}/extern/stb_image/stb_image.cpp)

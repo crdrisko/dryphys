@@ -35,7 +35,7 @@ int main(int argc, char** argv)
 
     const DryPhys::Transform4D ident {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0};
 
-    ShaderProgram* shaderProgram = assets.getShaderProgram("Example6_1");
+    ShaderProgram* shaderProgram = assets.getShaderProgram("GettingStarted6_1");
 
     shaderProgram->use();
     shaderProgram->setUniform("texture1", assets.getTextureSheet("Container").getTextureID());

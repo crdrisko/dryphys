@@ -33,7 +33,7 @@ int main(int argc, char** argv)
     Assets assets {};
     assets.loadFromFile(argv[1]);
 
-    ShaderProgram* shaderProgram = assets.getShaderProgram("Example5_1");
+    ShaderProgram* shaderProgram = assets.getShaderProgram("GettingStarted5_1");
 
     shaderProgram->use();
     shaderProgram->setUniform("texture1", assets.getTextureSheet("Container").getTextureID());

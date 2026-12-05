@@ -61,7 +61,17 @@ namespace PartitionEngine
         {
         }
 
-        Config getConfig() const { return config_; }
+        const DryPhys::Vector3D& position() const { return position_; }
+        DryPhys::Vector3D& position() { return position_; }
+
+        const DryPhys::Vector3D& front() const { return front_; }
+        DryPhys::Vector3D& front() { return front_; }
+
+        const DryPhys::Vector3D& up() const { return up_; }
+        DryPhys::Vector3D& up() { return up_; }
+
+        const Config& config() const { return config_; }
+        Config& config() { return config_; }
 
         DryPhys::Transform4D getView() const;
         void processMouseScroll(DryPhys::real offset) { config_.fov = std::clamp(config_.fov - offset, 1.0, 45.0); }

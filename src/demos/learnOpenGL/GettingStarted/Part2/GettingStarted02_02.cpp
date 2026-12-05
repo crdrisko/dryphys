@@ -32,7 +32,7 @@ int main(int argc, char** argv)
     Assets assets {};
     assets.loadFromFile(argv[1]);
 
-    ShaderProgram* shaderProgram = assets.getShaderProgram("Example2_1");
+    ShaderProgram* shaderProgram = assets.getShaderProgram("GettingStarted2_1");
 
     auto meshes = parseMeshFile("rectangle.mesh");
 

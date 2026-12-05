@@ -12,8 +12,7 @@
 #include <string>
 
 #include <SFML/Graphics.hpp>
-#include <common-utils/files.hpp>
-#include <common-utils/strings.hpp>
+#include <drychem/drychem.hpp>
 
 #include "lightCycle/ai.hpp"
 #include "lightCycle/components.hpp"

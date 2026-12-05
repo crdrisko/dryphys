@@ -147,6 +147,38 @@ namespace PartitionEngine
          * 
          * \note Internally the matrices are converted into their transpose for OpenGL.
          */
+        template<typename VectorType>
+        constexpr void setUniformVector(const std::string& name, const VectorType& vec) const
+        {
+            if constexpr (std::is_same_v<DryPhys::Vector3D, VectorType>)
+            {
+                setUniform(name, static_cast<float>(vec.x), static_cast<float>(vec.y), static_cast<float>(vec.z));
+                return;
+            }
+        }
+
+        /*!
+         * Creates a shader uniform matrix from the different DryPhys matrix types. Provides an easy and convient way of specifing 
+         *  a uniform matrix attached to the current ShaderProgram. All passed types must be one of Matrix3D, Matrix4D, 
+         *  or Transform4D. 
+         * 
+         * \code
+         * DryPhys::Matrix4D projection {0.00250, 0,    0, -1, 
+         *                                  0, 0.00333, 0, -1, 
+         *                                  0,    0,   -1,  0, 
+         *                                  0,    0,    0,  1};
+         *
+         * shaderProgram.use();
+         * shaderProgram.setUniformMatrix("projection", projection);
+         * \endcode
+         * 
+         * @tparam MatrixType - The type of matrix used for the mat parameter.
+         * 
+         * @param name - The name of the uniform in the shader file.
+         * @param  mat - The matrix to pass to the shader.
+         * 
+         * \note Internally the matrices are converted into their transpose for OpenGL.
+         */
         template<typename MatrixType>
         constexpr void setUniformMatrix(const std::string& name, const MatrixType& mat) const
         {

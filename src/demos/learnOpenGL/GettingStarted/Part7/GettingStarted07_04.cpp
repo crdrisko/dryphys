@@ -39,7 +39,7 @@ int main(int argc, char** argv)
 
     const DryPhys::Transform4D ident {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0};
 
-    ShaderProgram* shaderProgram = assets.getShaderProgram("Example6_1");
+    ShaderProgram* shaderProgram = assets.getShaderProgram("GettingStarted6_1");
 
     shaderProgram->use();
     shaderProgram->setUniform("texture1", assets.getTextureSheet("Container").getTextureID());
@@ -67,7 +67,7 @@ int main(int argc, char** argv)
 
         window.clear(ColorRGBA {51, 76, 76, 255});
 
-        const auto& [speed, fov, sensitivity, up] = camera.getConfig();
+        const auto& [speed, fov, sensitivity, up] = camera.config();
 
         shaderProgram->setUniformMatrix("view", camera.getView());
         shaderProgram->setUniformMatrix("projection", makeProjection(DryPhys::radians(fov), 800.0 / 600.0, 0.1, 100.0));

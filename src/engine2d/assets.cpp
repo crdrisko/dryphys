@@ -14,8 +14,7 @@
 
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
-#include <common-utils/files.hpp>
-#include <common-utils/strings.hpp>
+#include <drychem/drychem.hpp>
 
 #include "engine2d/animation.hpp"
 #include "engine2d/textureSheet.hpp"

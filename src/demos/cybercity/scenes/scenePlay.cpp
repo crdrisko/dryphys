@@ -17,8 +17,7 @@
 #include <cassert>
 #include <iostream>
 
-#include <common-utils/files.hpp>
-#include <common-utils/strings.hpp>
+#include <drychem/drychem.hpp>
 #include <dryphys/dryphys.hpp>
 #include <engine2d/action.hpp>
 #include <engine2d/animation.hpp>
@@ -30,7 +29,7 @@
 #include "cybercity/forwardDeclare.hpp"
 #include "cybercity/scenes/sceneMenu.hpp"
 
-using namespace DryPhys::Literals;
+using namespace DryChem::Literals;
 
 namespace CyberCity
 {
@@ -87,7 +86,7 @@ namespace CyberCity
             DryChem::Tokenizer tok {row};
             std::vector<std::string> splitRow = tok.split();
 
-            switch (DryPhys::djb2Hash(splitRow[0].c_str()))
+            switch (DryChem::djb2Hash(splitRow[0].c_str()))
             {
             case "Camera"_sID:
             {

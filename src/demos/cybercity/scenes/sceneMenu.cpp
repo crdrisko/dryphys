@@ -21,7 +21,7 @@
 
 #include "cybercity/scenes/scenePlay.hpp"
 
-using namespace DryPhys::Literals;
+using namespace DryChem::Literals;
 
 namespace fs = std::filesystem;
 
