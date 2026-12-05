@@ -72,19 +72,19 @@ include(cmake/utility-functions.cmake)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules")
 
 include(FetchContent)
-find_package(DryChem)
+find_package(DryChem REQUIRED)
 
 if (NOT DryChem_FOUND)
     ## If DryChem isn't installed or can't be found, download it from github ##
     message(STATUS "Fetching DryChem...")
     FetchContent_Declare(drychem        # v1.0.0
                          GIT_REPOSITORY "https://github.com/crdrisko/drychem.git"
-                         GIT_TAG        "714dded492aca9a59c7d3f167839abe57daec12e")
+                         GIT_TAG        "18aa5d4ad3d1ad6bbf43a32106ec0fc1add442e9")
 
     FetchContent_MakeAvailable(drychem)
 
     set(DryChem_FOUND TRUE)
-    set(COMMON_UTILS_INCLUDE_DIR "${drychem_SOURCE_DIR}/common-utilities/include")
+    set(COMMON_UTILS_INCLUDE_DIR "${drychem_SOURCE_DIR}/include")
 endif()
 
 include_directories(${COMMON_UTILS_INCLUDE_DIR})
