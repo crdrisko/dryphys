@@ -20,22 +20,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install GLFW (Linux)
+      - name: Install GLFW + GLM (Linux)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libglfw3-dev xorg-dev libgl1-mesa-dev
+          sudo apt-get install -y libglfw3-dev libglm-dev xorg-dev libgl1-mesa-dev
 
-      - name: Install GLFW (macOS)
+      - name: Install GLFW + GLM (macOS)
         if: runner.os == 'macOS'
         run: |
-          brew install glfw
+          brew install glfw glm
           echo "CMAKE_EXTRA=-DCMAKE_PREFIX_PATH=$(brew --prefix)" >> "$GITHUB_ENV"
 
-      - name: Install GLFW (Windows)
+      - name: Install GLFW + GLM (Windows)
         if: runner.os == 'Windows'
         run: |
-          vcpkg install glfw3:x64-windows
+          vcpkg install glfw3:x64-windows glm:x64-windows
           echo "CMAKE_EXTRA=-DCMAKE_TOOLCHAIN_FILE=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" >> "$GITHUB_ENV"
 
       - name: Configure
